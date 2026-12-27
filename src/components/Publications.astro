@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  scholar: string;
+}
+
+const { scholar } = Astro.props;
+const me = 'Ruilong Ren';
+const papers = [
+  {
+    title: 'CosFly-VLA: A Spatially-Aware Vision-Language-Action Model for UAV Tracking',
+    authors: [me, 'Songsheng Cheng', 'Yunpeng Zhou', 'et al.'],
+    venue: 'arXiv 2026',
+    link: 'https://arxiv.org/abs/2607.15004',
+    image: 'cosfly-vla',
+    alt: 'A drone predicting where a pedestrian will reappear after passing behind a building',
+    description: 'CosFly-VLA predicts when a target is visible and steers the drone to find it again after an occlusion. It improves target recovery by over 30%.',
+    contribution: 'First author',
+  },
+  {
+    title: 'CosFly-Track: A Large-Scale Multi-Modal Dataset for UAV Visual Tracking',
+    authors: ['Xiangyue Wang', 'Hanxuan Chen', 'Songsheng Cheng', me, 'et al.'],
+    venue: 'arXiv 2026',
+    link: 'https://arxiv.org/abs/2605.17776',
+    dataset: 'https://huggingface.co/datasets/AutelRobotics/CosFly',
+    image: 'cosfly-track',
+    alt: 'CosFly-Track data generation pipeline',
+  },
+  {
+    title: 'CosFly: Plan in the Matrix, Fly in the World',
+    authors: ['Hanxuan Chen', 'Xiangyue Wang', 'Songsheng Cheng', me, 'et al.'],
+    venue: 'arXiv 2026',
+    link: 'https://arxiv.org/abs/2605.19120',
+    image: 'cosfly',
+    alt: 'CosFly drone tracking and multimodal outputs',
+  },
+  {
+    title: 'Vision-and-Language Navigation for UAVs: Progress, Challenges, and a Research Roadmap',
+    authors: ['Hanxuan Chen', 'Jie Zheng', 'Siqi Yang', '…', me, 'et al.'],
+    venue: 'arXiv 2026',
+    link: 'https://arxiv.org/abs/2604.13654',
+    image: 'uav-vln',
+    alt: 'Comparison of vision-and-language navigation methods for drones',
+  },
+  {
+    title: 'Two Heads Are Better than One: Distilling LLM Features into Small Models with Feature Decomposition and Mixture',
+    authors: ['Tianhao Fu', 'Xinxin Xu', 'Weichen Xu', 'Jue Chen', me, 'et al.'],
+    venue: 'AAAI 2026',
+    link: 'https://arxiv.org/abs/2511.07110',
+    image: 'two-heads',
+    alt: 'Two Heads feature distillation framework',
+  },
+  {
+    title: 'TeleEgo: Benchmarking Egocentric AI Assistants in the Wild',
+    authors: ['Jiaqi Yan*', me + '*', 'Jingren Liu*', 'et al.'],
+    venue: 'arXiv 2025',
+    link: 'https://arxiv.org/abs/2510.23981',
+    code: 'https://github.com/TeleAI-UAGI/TeleEgo',
+    image: 'teleego',
+    alt: 'TeleEgo video, audio, and question-answering tasks for wearable AI assistants',
+    description: 'We test how well AI assistants connect events across long streams of first-person video and audio in everyday settings.',
+    contribution: 'Co-first author',
+  },
+  {
+    title: 'A Survey of Language-grounded Multimodal 3D Scene Understanding',
+    authors: [me, 'et al.'],
+    venue: 'KBS 2025',
+    link: 'https://doi.org/10.1016/j.knosys.2025.113650',
+    image: 'kbs-survey',
+    alt: 'Examples of language-grounded tasks in 3D scenes',
+    description: 'We review over 100 papers on how models connect language to 3D scenes, comparing methods, tasks, and benchmarks.',
+    contribution: 'First author',
+  },
+  {
+    title: 'Infinite Video Understanding',
+    authors: ['Dell Zhang', 'Xiangyu Chen', 'Jixiang Luo', '…', me, 'et al.'],
+    venue: 'arXiv 2025',
+    link: 'https://arxiv.org/abs/2507.09068',
+  },
+  {
+    title: 'Boosting 3D Visual Grounding by Object-Centric Referring Network',
+    authors: [me, 'Jian Cao', 'Weichen Xu', 'et al.'],
+    venue: 'IROS 2024',
+    link: 'https://doi.org/10.1109/iros58592.2024.10802292',
+    image: 'ocrn',
+    alt: 'Object-centric network for grounding referring expressions in 3D',
+    description: 'We project 2D features from SAM and CLIP into 3D and model relationships between objects to improve visual grounding on ScanRefer and Nr3D.',
+    contribution: 'First author',
+  },
+  {
+    title: '3DMIT: 3D Multi-modal Instruction Tuning for Scene Understanding',
+    authors: ['Zeju Li', 'Chao Zhang', 'Xiaoyan Wang', me, 'et al.'],
+    venue: 'ICMEW 2024',
+    link: 'https://arxiv.org/abs/2401.03201',
+    image: '3dmit',
+    alt: '3DMIT architecture and scene understanding tasks',
+  },
+];
+---
+<section class="home-section" id="publications">
+  <div class="papers-heading">
+    <h2>Publications</h2>
+    <div class="filters" role="group" aria-label="Filter publications" hidden>
+      <button aria-pressed="true" data-filter="selected">Selected</button>
+      <button aria-pressed="false" data-filter="all">All ({papers.length})</button>
+    </div>
+    <a class="scholar-link" href={scholar} target="_blank" rel="noopener">
+      Google Scholar <Icon name="arrow" size={15} />
+    </a>
+  </div>
+
+  <div class="papers">
+    {papers.map((paper, index) => (
+      <article class="paper" data-selected={Boolean(paper.contribution)}>
+        {paper.image && (
+          <a class="figure" href={'/assets/papers/' + paper.image + '.jpg'} aria-label={'Enlarge figure for ' + paper.title}>
+            <img src={'/assets/papers/' + paper.image + '.jpg'} alt={paper.alt} loading={index ? 'lazy' : 'eager'} />
+            <span><Icon name="zoom" /></span>
+          </a>
+        )}
+        <div class="paper-body">
+          <h3><a href={paper.link} target="_blank" rel="noopener">{paper.title}</a></h3>
+          <p class="authors">
+            {paper.authors.map((author, index) => (
+              <Fragment>
+                {index > 0 && ', '}{author.startsWith(me) ? <strong>{author}</strong> : author}
+              </Fragment>
+            ))}
+          </p>
+          <div class="venue">
+            <span>{paper.venue}</span>
+            {paper.contribution && <span>{paper.contribution}</span>}
+          </div>
+          {paper.description && <p class="paper-summary">{paper.description}</p>}
+          <div class="resources">
+            <a href={paper.link} target="_blank" rel="noopener">
+              <Icon name="file" size={16} />{paper.link.includes('arxiv.org') ? 'arXiv' : 'DOI'}
+            </a>
+            {paper.code && <a href={paper.code} target="_blank" rel="noopener"><Icon name="github" size={16} />Code</a>}
+            {paper.dataset && <a href={paper.dataset} target="_blank" rel="noopener"><Icon name="data" size={16} />Dataset</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="contribution-note">* Equal contribution</p>
+  <dialog class="figure-viewer" aria-labelledby="figure-caption">
+    <form method="dialog">
+      <span id="figure-caption"></span>
+      <a aria-label="Open original image" title="Open original image" target="_blank" rel="noopener">
+        <Icon name="arrow" />
+      </a>
+      <button aria-label="Close figure" autofocus><Icon name="close" /></button>
+    </form>
+    <img alt="" />
+  </dialog>
+</section>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const options = filters.querySelectorAll('button');
+  const additional = document.querySelectorAll<HTMLElement>('.paper[data-selected="false"]');
+  function filterPapers(selected: string) {
+    options.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === selected)));
+    additional.forEach(paper => { paper.hidden = selected === 'selected'; });
+  }
+  options.forEach(button => button.addEventListener('click', () => filterPapers(button.dataset.filter!)));
+  filterPapers('selected');
+  filters.hidden = false;
+
+  const viewer = document.querySelector<HTMLDialogElement>('.figure-viewer')!;
+  const image = viewer.querySelector('img')!;
+  const caption = viewer.querySelector('#figure-caption')!;
+  const original = viewer.querySelector('a')!;
+  document.querySelectorAll<HTMLAnchorElement>('.figure').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      original.href = link.href;
+      image.alt = link.querySelector('img')!.alt;
+      caption.textContent = link.closest('article')!.querySelector('h3')!.textContent;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+</script>

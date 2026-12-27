@@ -13,8 +13,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
   {posts.length === 0 ? (
     <div class="empty-state">
-      <p>还没有内容。在 <code>src/content/blog</code> 下新建 Markdown 即可发布。</p>
-      <p>示例文件名：<code>hello-world.md</code>，并写上 title / date 等 frontmatter。</p>
+      <p>My earlier technical posts are available on <a href="https://blog.csdn.net/weixin_43799388" target="_blank" rel="noopener">CSDN</a>.</p>
     </div>
   ) : (
     <ul class="post-list">

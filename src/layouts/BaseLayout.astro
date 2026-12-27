@@ -1,35 +1,45 @@
 ---
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
 }
 
 const {
   title = 'Ruilong Ren (任瑞龙)',
-  description = 'Ruilong Ren - Large Model Algorithm Engineer at Autel Robotics. Research notes, reading logs, and finance learning.',
+  description = 'Ruilong Ren (任瑞龙) develops embodied foundation models at Action Intelligence, working on data processing, pretraining, simulation, and evaluation on real robots.',
+  lang = 'en',
 } = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Ruilong Ren" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/rr.svg" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
-  <body>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
     <SiteNav />
-    <main class="page">
-      <div class="card">
-        <slot />
-      </div>
+    <main id="main" class="page">
+      <slot />
     </main>
+    <footer class="footer">
+      <span>© {new Date().getFullYear()} Ruilong Ren</span>
+      <a href="#top">Back to top <Icon name="up" size={15} /></a>
+    </footer>
   </body>
 </html>
